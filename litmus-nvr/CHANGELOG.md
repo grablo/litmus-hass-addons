@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.0
+
+- PTZ camera control: pan, tilt and zoom ONVIF PTZ cameras from the full-screen view, with presets and the home position.
+- Share a place: invite family or staff by email to watch live and recorded video and get alerts. You can allow talking and moving the camera for each person.
+- More accurate alerts: faces are judged per person and license plates per vehicle.
+- Clearer error messages when a camera's password changes or a webhook receiver responds with an error.
+- Fixes: memory use no longer grows each time settings are changed, some ONVIF cameras now connect, and more.
+
 ## 2.5.0
 
 - Play media and Read text can play on this computer's speaker or on a camera's speaker.
