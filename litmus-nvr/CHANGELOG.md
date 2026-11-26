@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.0
+
+- Multiple storage folders: add folders on other drives. When a folder is full, recording continues in the next one, and recordings from all folders appear together.
+- Export and import a place: save a place's settings and registered faces and plates to one password-protected file, then import it on a new PC.
+- Device status alerts: get a phone alert when recording stops because storage is full, a camera disconnects, a storage folder can't be found, or recording fails to start.
+- Storage period "No limit", and a choice to delete the oldest recordings or stop recording when storage is full.
+- Fixes: a place name changed on the local screen now appears on the remote screen right away, and more.
+
 ## 2.6.0
 
 - PTZ camera control: pan, tilt and zoom ONVIF PTZ cameras from the full-screen view, with presets and the home position.
