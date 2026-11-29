@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+- Fire, fall and loitering detection: detect flames and smoke, people who have fallen, and people who stay in one place for a long time. Events are collected with a photo in the History tab, appear on the timeline, and can send alerts. Fire detection does not replace a smoke or fire alarm.
+- Choose detections for each camera: turn person, face, vehicle and animal detection on or off per camera, and choose the areas to watch for each one.
+- Fire, fall and loitering sensors in Home Assistant (Litmus NVR integration 1.1.0 or later) and Apple Home, for the detections turned on for each camera.
+- Detection boxes appear right away when you play a recording.
+
 ## 2.7.0
 
 - Multiple storage folders: add folders on other drives. When a folder is full, recording continues in the next one, and recordings from all folders appear together.
