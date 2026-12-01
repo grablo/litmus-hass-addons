@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.8.1
+
+- Free space alert: you are notified when other files are using the storage and the free space to keep can't be maintained.
+- Fixed an issue where Litmus quit unexpectedly when settings were applied.
+- Fixed an issue where Litmus quit when an external drive was disconnected during recording.
+- Fixed an issue where live view stayed on "Connecting" after settings were applied.
+- Fixed an issue where a new action did not run for an event that was already in progress.
+- Fixed an issue where a damaged AI model file was not downloaded again and detection stopped.
+- Fixed an issue where an error appeared for every event after the account was disconnected.
+- Fixed an issue where a storage folder that can't be written to looked like a normal folder.
+- Fixed an issue where older recordings were deleted when other files were using the storage.
+
 ## 2.8.0
 
 - Fire, fall and loitering detection: detect flames and smoke, people who have fallen, and people who stay in one place for a long time. Events are collected with a photo in the History tab, appear on the timeline, and can send alerts. Fire detection does not replace a smoke or fire alarm.
