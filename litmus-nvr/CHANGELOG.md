@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.0
+
+- Four recording modes: choose 24/7, Motion, or AI detection recording for each camera. In the camera edit screen you can also choose Schedule, which sets the recording mode by day and time. Nothing is recorded outside the times you set.
+- Recording without AI: turn off all detections for a camera and only record. A place where no camera uses detection doesn't download AI models.
+- When you add a camera, the low-resolution stream for AI analysis (the smallest of 640x360 or higher) is chosen and turned on automatically.
+- Home Assistant: event list, storage status and PTZ control (Litmus NVR integration 1.2.0 or later).
+- Fixed an issue where cameras were analyzed fewer times per second than set.
+- Fixed an issue where a camera whose low-resolution stream was disconnected greatly increased the device load.
+- Fixed an issue where recordings made right after Litmus restarted did not play or played from the wrong position.
+- Fixed an issue where 24/7 recording stopped for lack of space did not resume after space became available.
+
 ## 2.8.1
 
 - Free space alert: you are notified when other files are using the storage and the free space to keep can't be maintained.
