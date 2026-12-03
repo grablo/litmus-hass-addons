@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.1
+
+- Cameras whose main stream is H.265 can now use the low-resolution stream for AI analysis. Recordings keep the original quality.
+- Reduced the load on the device for cameras that see many people.
+- New places now use 5 analyses per second by default instead of 10. Places you already use keep their setting.
+- Fixed an issue where pasting a full RTSP address when entering a camera manually did not find its low-resolution stream.
+
 ## 2.9.0
 
 - Four recording modes: choose 24/7, Motion, or AI detection recording for each camera. In the camera edit screen you can also choose Schedule, which sets the recording mode by day and time. Nothing is recorded outside the times you set.
