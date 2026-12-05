@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.2
+
+- In the Performance step of the setup wizard, Litmus tests the CPU and GPUs and picks the fastest AI processor. You can test again anytime with Auto-select in Settings > Performance.
+- The place card at the top of Settings shows whether the device is running and lets you start or stop it.
+- Changes in Settings and Actions are saved together from the save bar at the bottom of the screen.
+- Timeline: the split and full screen buttons moved to the top. All shows only current cameras; pick a deleted camera in the filter to watch its recordings. History opens in the view you last chose.
+- Deleting every camera while the device is running stops the device.
+- Fixed an issue on PCs with an NVIDIA GPU where video appeared late or cameras reconnected right after starting.
+- Fixed a 2-minute gap in recordings after the storage disk was disconnected and reconnected.
+- Fixed an issue where the connection check did not find the third stream (such as 720p) of some cameras.
+
 ## 2.9.1
 
 - Cameras whose main stream is H.265 can now use the low-resolution stream for AI analysis. Recordings keep the original quality.
