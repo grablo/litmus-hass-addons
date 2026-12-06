@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.3
+
+- On x64 PCs, AI now runs on OpenVINO, on the CPU and on the Intel integrated GPU. The add-on passes the GPU to Litmus, so Auto-select in Settings > Performance can test it and pick it.
+- The live view shows only the zones used by detections that are turned on.
+- Timeline: fixed playback of a recording still in progress (video stopping, a still frame, a playback error, moving past now). Camera names are now to the left of the bars.
+- Fixed: the 2.9.2 add-on contained device software 2.9.1.
+
 ## 2.9.2
 
 - In the Performance step of the setup wizard, Litmus tests the CPU and GPUs and picks the fastest AI processor. You can test again anytime with Auto-select in Settings > Performance.

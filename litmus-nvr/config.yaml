@@ -1,6 +1,6 @@
 # Litmus NVR — Home Assistant add-on manifest
 name: Litmus NVR
-version: "2.9.2"
+version: "2.9.3"
 slug: litmus_nvr
 description: AI camera search and alerts for your existing IP cameras, next to Home Assistant
 url: https://litmusnvr.com
@@ -66,6 +66,13 @@ udev: true
 video: true
 usb: true
 uart: true
+
+# GPU for AI (Litmus 2.9.3+, litmus-controller docs/ai_engine_selection_plan.md §7.2A): Intel integrated GPU (OpenVINO GPU) and
+# AMD / Intel Vulkan. The drivers are in the image (Dockerfile). Listed like the Frigate add-on (frigate-hass-addons frigate/config.yaml
+# `devices: /dev/dri/renderD128 · /dev/dri/card0`). Frigate lists devices most hosts do not have (apex, hailo) the same way.
+devices:
+  - /dev/dri/renderD128
+  - /dev/dri/card0
 
 # Device identity, settings, models, keys and Zigbee pairing persist on the add-on's
 # /data volume (handled by the entrypoint), so they survive updates and restarts.
