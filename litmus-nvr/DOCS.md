@@ -20,6 +20,10 @@ Live video in the sidebar connects straight to this machine, so it works when Ho
 
 Turn on **Watchdog** on the add-on page. Home Assistant then restarts Litmus NVR if it stops or stops responding.
 
+## Terms
+
+By using Litmus NVR you agree to the [Terms of Service](https://litmusnvr.com/terms).
+
 ## Support
 
 - Website: https://litmusnvr.com

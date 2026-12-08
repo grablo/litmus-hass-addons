@@ -20,4 +20,4 @@ Open the local screen at `http://<your-home-assistant-host>:8128/`, or use [app.
 
 ## License
 
-This repository contains only add-on packaging. Litmus NVR itself is proprietary software of Grablo Inc.
+This repository contains only add-on packaging. Litmus NVR itself is proprietary software of Grablo Inc. By using it you agree to the [Terms of Service](https://litmusnvr.com/terms). It is free for your own home or business; installers and security companies serving customers need a partner agreement.
