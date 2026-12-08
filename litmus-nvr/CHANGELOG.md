@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.10.0
+
+- State detection: register photos of a door or shutter from your recordings, and Litmus tells you whether it is open or closed and can run an action when it changes.
+- Vehicles and license plates are now separate switches for each camera. A parked car whose plate was already read is not checked again, which lowers the load.
+- Select a face or vehicle while playing a recording to register it on the spot. Registered people can be renamed, and their photos moved to another person.
+- Loitering events play from the moment the person came in.
+- Fixed: Litmus could occasionally quit when starting or applying settings.
+- Fixed: part of a recording could not be played after a short break in the camera video or a jump in the camera clock, and recordings could start earlier on the timeline than the actual video.
+
 ## 2.9.3
 
 - On x64 PCs, AI now runs on OpenVINO, on the CPU and on the Intel integrated GPU. The add-on passes the GPU to Litmus, so Auto-select in Settings > Performance can test it and pick it.
