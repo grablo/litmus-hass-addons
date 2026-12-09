@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.1
+
+- When a registered state changes, it appears in Events with a photo from that moment.
+- Registered states appear in Home Assistant (Litmus NVR integration 1.3.0 or later) and Apple Home, so automations can use them.
+- Fixed: events remained after you deleted the recordings for that time.
+
 ## 2.10.0
 
 - State detection: register photos of a door or shutter from your recordings, and Litmus tells you whether it is open or closed and can run an action when it changes.
