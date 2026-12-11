@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.11.0
+
+- Modes: choose which actions run in each mode, switch modes on a schedule, and pause actions for 30 minutes, 1 hour or 3 hours. Fire, fall, smoke and fire alarm actions keep running in every mode.
+- Change modes from Apple Home (as the home security system) and from Home Assistant (Litmus NVR integration 1.4.0 or later).
+- Choose the file for Play media from a list.
+- Most settings now apply without restarting Litmus. Changing a camera address reconnects only that camera.
+- Fixed: 10-bit and 4:4:4 video was not detected, video the GPU could not decode was not shown, 100% CPU on laptops with two GPUs, and slow responses right after starting.
+
 ## 2.10.1
 
 - When a registered state changes, it appears in Events with a photo from that moment.
