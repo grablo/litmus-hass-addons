@@ -35,29 +35,55 @@ persist_to_data() {
     ln -sfn "$store" "$real"
 }
 persist_to_data /etc/litmus            config    # settings + secure/ + zigbee.conf
-persist_to_data /usr/share/litmus      share     # AI/speech/LPR models + face DB
-persist_to_data /var/litmus            var       # downloads / datalog
+persist_to_data /var/litmus            var       # state, downloads, caches (recordings: see 1d)
 persist_to_data /var/lib/.syscache-litmus     syscache  # security key/salt
 persist_to_data /usr/lib/litmus/zigbee zigbee    # zigbee runtime + paired-device DB
-echo "[entrypoint] persistent dirs linked to ${DATA_DIR} (config/share/var/syscache/zigbee)"
+echo "[entrypoint] persistent dirs linked to ${DATA_DIR} (config/var/syscache/zigbee)"
 
-# 1c) Files that belong to the image, not to /data: the local screen (www/spot, port 8128), the default sounds, the message catalogs
-#     (locales/<code>.json — read by the controller, src/litmus-common/LocaleCatalog.h) and the edition marker
-#     (product.json — Litmus NVR add-on only). persist_to_data uses `cp -an` (never overwrites), so refresh them from
-#     the image on every start — otherwise an add-on update never reaches them.
+IMG=/opt/litmus-image/share
+
+# 1c) /usr/share/litmus is the program's folder and stays in the image. Only its writable folders (AI models, registrations,
+#     place media) live on /data/share, as links. Up to 2.11.0 the whole folder was a link to /data/share, so the program files
+#     it copied there (local screen, sounds, catalogs, fonts…) are removed: they are the image's, never the user's.
 SHARE=/usr/share/litmus
-if [ -d /opt/litmus-image ]; then
-    rm -rf "$SHARE/www"
-    [ -d /opt/litmus-image/www ] && cp -a /opt/litmus-image/www "$SHARE/www"
-    rm -rf "$SHARE/sounds"
-    [ -d /opt/litmus-image/sounds ] && cp -a /opt/litmus-image/sounds "$SHARE/sounds"
-    rm -rf "$SHARE/locales"
-    [ -d /opt/litmus-image/locales ] && cp -a /opt/litmus-image/locales "$SHARE/locales"
-    if [ -f /opt/litmus-image/product.json ]; then
-        cp -f /opt/litmus-image/product.json "$SHARE/product.json"
-    else
-        rm -f "$SHARE/product.json"
+STORE="${DATA_DIR}/share"
+MOVABLE="vision lpr tts stt media"
+mkdir -p "$STORE"
+for e in "$STORE"/* "$STORE"/.[!.]*; do
+    { [ -e "$e" ] || [ -L "$e" ]; } || continue
+    n=$(basename "$e")
+    case " $MOVABLE " in *" $n "*) continue ;; esac
+    [ -e "$IMG/$n" ] && rm -rf "$e"
+done
+for d in $MOVABLE; do
+    mkdir -p "$STORE/$d"
+    if [ ! -L "$SHARE/$d" ]; then
+        rm -rf "$SHARE/$d"
+        ln -s "$STORE/$d" "$SHARE/$d" || echo "[entrypoint] WARN: could not link $SHARE/$d to $STORE/$d"
     fi
+    # Program files that ship inside those folders (vision/mbv2_035_feat.onnx, media/sample.*): from the image, on every start.
+    if [ -d "$IMG/$d" ]; then
+        cp -a "$IMG/$d/." "$STORE/$d/" || echo "[entrypoint] WARN: could not copy the bundled files of $d"
+    fi
+done
+
+# 1d) Recordings, history and registrations of a new install go to Home Assistant's media folder (config.yaml `map: media:rw`),
+#     as the Frigate add-on keeps its recordings in /media/frigate: they stay out of the add-on's backup and can be browsed in
+#     Media. The controller still sees /var/litmus/data (a link), so its paths do not change.
+#     An install that already has them on /data keeps them there: moving gigabytes on an update would hold the start for as
+#     long as the copy takes and needs that much free space, for a change the user did not ask for.
+REC=/media/litmus
+OLD_REC="${DATA_DIR}/var/data"
+if [ -L "$OLD_REC" ]; then
+    :
+elif [ -d "$OLD_REC" ] && [ -n "$(ls -A "$OLD_REC" 2>/dev/null)" ]; then
+    echo "[entrypoint] recordings stay in ${OLD_REC} (kept from an earlier version)"
+elif [ ! -d /media ]; then
+    echo "[entrypoint] WARN: /media is not mapped — recordings stay in ${OLD_REC}"
+else
+    rmdir "$OLD_REC" 2>/dev/null || true
+    mkdir -p "$REC"
+    ln -s "$REC" "$OLD_REC" || echo "[entrypoint] WARN: could not link $OLD_REC to $REC"
 fi
 
 # 2) Library cache

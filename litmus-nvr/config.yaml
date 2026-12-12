@@ -76,6 +76,25 @@ devices:
 
 # Device identity, settings, models, keys and Zigbee pairing persist on the add-on's
 # /data volume (handled by the entrypoint), so they survive updates and restarts.
+# Recordings, history and registrations go to Home Assistant's media folder (/media/litmus),
+# as the Frigate add-on keeps its recordings in /media/frigate (frigate-hass-addons frigate/config.yaml `map: media:rw`).
+map:
+  - "media:rw"
+
+# Leave out of the add-on's backup what Litmus downloads again by itself: AI models and download/compile caches
+# (about 1.5 GB). Settings, keys, Zigbee pairing and the legacy face data under share/vision stay in the backup.
+# The Supervisor matches each pattern against the end of the path and skips a matching folder whole
+# (supervisor/apps/app.py `_is_excluded_by_filter`, securetar `atomic_contents_add`).
+backup_exclude:
+  - "share/lpr"
+  - "share/stt"
+  - "share/tts"
+  - "share/vision/*.onnx"
+  - "share/vision/*.bin"
+  - "share/vision/*.param"
+  - "share/vision/*.tflite"
+  - "var/cache"
+  - "var/downloads"
 # No options to configure — everything is set up in the Litmus web app.
 
 # ── Camera (AI vision) ───────────────────────────────────────────────────────
