@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.0
+
+- Archive folder: when the storage folder runs low, older recordings move to a folder on a NAS or another drive instead of being deleted. Moved recordings still play. Set it in Settings > Storage.
+- Cameras that record 24/7 no longer save a second copy of the same video when something is detected, so the same storage keeps recordings longer.
+- The data used to search for people and vehicles takes up almost 50% less space.
+- Fixed: a place could not be imported over a place that has cameras (a failed import now restores the original place), and colors looked broken on some cameras on Linux.
+
 ## 2.11.0
 
 - Modes: choose which actions run in each mode, switch modes on a schedule, and pause actions for 30 minutes, 1 hour or 3 hours. Fire, fall, smoke and fire alarm actions keep running in every mode.
