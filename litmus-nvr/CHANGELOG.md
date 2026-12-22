@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.0
+
+- Line crossing: draw up to 4 lines on a camera view to detect people, vehicles and animals crossing them, in one direction or both ways. Get an alert or run an action, and see each crossing in History.
+- Turn on Count to count crossings by direction and object. See them as a chart in Line crossing statistics on the Live view and download them as a CSV file.
+- Line crossing also works in Apple Home and Home Assistant (Litmus NVR integration 1.5.0 or later).
+
 ## 2.12.0
 
 - Archive folder: when the storage folder runs low, older recordings move to a folder on a NAS or another drive instead of being deleted. Moved recordings still play. Set it in Settings > Storage.
