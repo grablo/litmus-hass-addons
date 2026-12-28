@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.0
+
+- User-defined communication: a new action sends the data you set to an external device when something is detected, over serial, TCP, UDP, WebSocket or Bluetooth LE, as hex or text. Use it with a USB or Bluetooth relay to switch connected equipment on and off, and add more values to send them after a delay.
+- Action failure alerts: if an action fails to run, you get a phone notification, once per problem until it is resolved. Nothing is sent when Device status alerts is off in Settings.
+- The Events screen in History has the same tools as the Cards screen: choose a period, several cameras and the photo size, select several events to mark as reviewed or delete at once, and sort oldest first.
+
 ## 2.13.0
 
 - Line crossing: draw up to 4 lines on a camera view to detect people, vehicles and animals crossing them, in one direction or both ways. Get an alert or run an action, and see each crossing in History.
