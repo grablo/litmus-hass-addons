@@ -1,11 +1,5 @@
 # Changelog
 
-## 2.14.1
-
-- One download window for all files: registering a face, turning on Apple Home and searching for Zigbee dongles show their progress in the same File Download window. If the files cannot be downloaded because there is no internet connection, the window tells you why and the switch goes back off.
-- Fine-tuned detection models are shown with their version (for example 2026.12), and you can keep using a version you have already downloaded.
-- Fixed: detection did not work on Linux with a fine-tuned detection model, a new device linked to a subscribed account could not select a fine-tuned model until it was started once, and the device seemed stuck while moving downloaded files to the storage folder.
-
 ## 2.14.0
 
 - User-defined communication: a new action sends the data you set to an external device when something is detected, over serial, TCP, UDP, WebSocket or Bluetooth LE, as hex or text. Use it with a USB or Bluetooth relay to switch connected equipment on and off, and add more values to send them after a delay.
