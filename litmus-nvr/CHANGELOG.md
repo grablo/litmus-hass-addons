@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.15.0
+
+- Collect photos and register them at once: choose a name or a state, then collect photos from the live view (faces that can be registered are marked with a box) or from History, and register them together. State detection is now created in Registry.
+- Don't record: a new recording mode for a camera. Detection and actions keep running, and only recording stops. Tapping an alert from such a camera opens its live view.
+
 ## 2.14.1
 
 - One download window for all files: registering a face, turning on Apple Home and searching for Zigbee dongles show their progress in the same File Download window. If the files cannot be downloaded because there is no internet connection, the window tells you why and the switch goes back off.
